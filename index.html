@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melani Dodevska — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{
+      --background: #FBF3EA;
+      --foreground: #2B2420;
+      --card: #FFFFFF;
+      --primary: #D97757;
+      --primary-foreground: #FFF7F1;
+      --secondary: #F2E2D4;
+      --secondary-foreground: #7A5233;
+      --muted: #F0E6DA;
+      --border: #E6D8C8;
+      --shadow-soft: 0 10px 30px -10px rgba(120, 72, 40, 0.25);
+      --shadow-card: 0 2px 12px -2px rgba(120, 72, 40, 0.12);
+    }
+    body{
+      font-family: 'Inter', sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+    }
+    .font-display{ font-family: 'Fraunces', serif; }
+    .bg-gradient-warm{
+      background: radial-gradient(1200px 600px at 15% -10%, #F7E3D0 0%, rgba(247,227,208,0) 60%),
+      radial-gradient(900px 500px at 100% 0%, #FBEFE4 0%, rgba(251,239,228,0) 55%),
+      var(--background);
+    }
+    .bg-background{ background-color: var(--background); }
+    .bg-card{ background-color: var(--card); }
+    .bg-primary{ background-color: var(--primary); }
+    .bg-secondary{ background-color: var(--secondary); }
+    .bg-muted{ background-color: var(--muted); }
+    .text-primary{ color: var(--primary); }
+    .text-primary-foreground{ color: var(--primary-foreground); }
+    .text-secondary-foreground{ color: var(--secondary-foreground); }
+    .text-foreground{ color: var(--foreground); }
+    .text-muted-foreground{ color: #8A7A6B; }
+    .border-border{ border-color: var(--border); }
+    .border-primary{ border-color: var(--primary); }
+    .shadow-soft{ box-shadow: var(--shadow-soft); }
+    .shadow-card{ box-shadow: var(--shadow-card); }
+    .bg-primary-foreground\/10{ background-color: rgba(255,247,241,0.10); }
+    .bg-primary-foreground\/20{ background-color: rgba(255,247,241,0.20); }
+    .bg-primary-foreground\/85{ color: rgba(255,247,241,0.85); }
+    .bg-background\/80{ background-color: rgba(251,243,234,0.8); }
+    .border-border\/60{ border-color: rgba(230,216,200,0.6); }
+    .bg-secondary\/60{ background-color: rgba(242,226,212,0.6); }
+
+    @keyframes fadeIn{ from{opacity:0; transform: translateY(8px);} to{opacity:1; transform: translateY(0);} }
+    .animate-fade-in{ animation: fadeIn 0.7s ease-out both; }
+
+    /* Avatar upload circle */
+    .avatar-wrap{
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .avatar-circle{
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      overflow: hidden;
+      background-color: var(--muted);
+      border: 3px solid var(--card);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+    .avatar-circle:hover{ transform: scale(1.03); }
+    .avatar-circle img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .avatar-circle.has-image img{ display: block; }
+    .avatar-circle.has-image .avatar-placeholder{ display: none; }
+    .avatar-placeholder{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #8A7A6B;
+      padding: 8px;
+      text-align: center;
+    }
+    .avatar-placeholder span{ font-size: 10px; font-weight: 500; line-height: 1.2; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-warm">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <a href="#top" class="font-display text-xl font-semibold tracking-tight">
+      Melani<span class="text-primary">.</span>
+    </a>
+    <div class="hidden items-center gap-8 text-sm font-medium text-muted-foreground sm:flex">
+      <a href="#about" class="transition-colors hover:text-primary">About</a>
+      <a href="#skills" class="transition-colors hover:text-primary">Skills</a>
+      <a href="#projects" class="transition-colors hover:text-primary">Projects</a>
+      <a href="#experience" class="transition-colors hover:text-primary">Experience</a>
+    </div>
+    <a href="#contact" class="rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-transform hover:scale-105">
+      Contact
+    </a>
+  </nav>
+</header>
+
+<main id="top" class="mx-auto max-w-6xl px-6">
+
+  <!-- Hero -->
+  <section class="py-16 md:py-24">
+    <div class="animate-fade-in flex flex-col-reverse items-start gap-8 md:flex-row md:items-center">
+      <div class="max-w-3xl">
+        <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-1.5 text-sm font-medium text-secondary-foreground">
+          <i data-lucide="sparkles" class="h-4 w-4 shrink-0 text-primary"></i>
+          Software Engineering Student · Skopje
+        </p>
+        <h1 class="text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl font-display">
+          <span class="italic text-primary">Melani Dodevska</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          A software engineering student who builds web & mobile experiences, ships and automates them behind the scenes, explores AI, and still sees everything through a marketer's eyes."
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-soft transition-transform hover:scale-105">
+            See my work
+          </a>
+          <a href="https://linkedin.com/in/melani-dodevska-09594a25a" target="_blank" rel="noreferrer"
+             class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn
+          </a>
+        </div>
+        <div class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-6">
+          <div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile photo (set PROFILE_IMAGE constant in the script below) -->
+      <div class="avatar-wrap">
+        <div class="avatar-circle" id="avatar-circle">
+          <img id="avatar-img" src="" alt="Профилна слика">
+          <div class="avatar-placeholder">
+            <i data-lucide="user" class="h-7 w-7"></i>
+            <span>Додади PROFILE_IMAGE во кодот</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Education -->
+  <section id="about" class="scroll-mt-24 py-16">
+    <h2 class="text-3xl font-semibold tracking-tight md:text-4xl font-display">
+      About <span class="italic text-primary">me</span>
+    </h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div class="rounded-3xl bg-card p-8 shadow-card">
+        <i data-lucide="graduation-cap" class="h-8 w-8 shrink-0 text-primary"></i>
+        <h3 class="mt-4 text-xl font-semibold">
+          Faculty of Computer Science &amp; Engineering, Skopje
+        </h3>
+        <p class="mt-1 text-sm font-medium text-primary">2022 – 2026</p>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+          BSc in Software Engineering and Information Technologies.
+        </p>
+      </div>
+      <div class="rounded-3xl bg-card p-8 shadow-card">
+        <i data-lucide="graduation-cap" class="h-8 w-8 shrink-0 text-primary"></i>
+        <h3 class="mt-4 text-xl font-semibold">
+          Technical High School "Nikola Karev", Strumica
+        </h3>
+        <p class="mt-1 text-sm font-medium text-primary">2018 – 2022</p>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+          Computer Technology and Automation.
+        </p>
+      </div>
+    </div>
+    <p class="mt-6 rounded-3xl bg-secondary/60 p-6 text-sm leading-relaxed text-secondary-foreground">
+      <strong>Languages:</strong> Macedonian (native) · English (C1) · Serbian
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="scroll-mt-24 py-16">
+    <h2 class="text-3xl font-semibold tracking-tight md:text-4xl font-display">
+      Skills <span class="italic text-primary">&amp; tools</span>
+    </h2>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="skills-grid"></div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="scroll-mt-24 py-16">
+    <h2 class="text-3xl font-semibold tracking-tight md:text-4xl font-display">
+      Selected <span class="italic text-primary">projects</span>
+    </h2>
+    <div class="mt-8 space-y-6" id="projects-list"></div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="scroll-mt-24 py-16">
+    <h2 class="text-3xl font-semibold tracking-tight md:text-4xl font-display">
+      Work <span class="italic text-primary">experience</span>
+    </h2>
+    <div class="mt-8 rounded-3xl bg-card p-8 shadow-card">
+      <div class="flex flex-wrap items-center gap-3">
+        <i data-lucide="briefcase" class="h-6 w-6 shrink-0 text-primary"></i>
+        <h3 class="text-2xl font-semibold">Marketing Manager (Freelance)</h3>
+        <span class="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+            2022 – 2025
+          </span>
+      </div>
+      <p class="mt-2 text-sm italic text-muted-foreground">
+        Wedding Restaurant · Furniture Store · Electronics Salon
+      </p>
+      <ul class="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
+        <li class="flex gap-3">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span>
+          Managed social media marketing and online presence for a wedding restaurant
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span>
+          Handled digital marketing campaigns for a furniture store and an electronics retail salon
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span>
+          Created promotional content, managed audience engagement and brand visibility across platforms
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span>
+          Developed marketing strategies to increase customer reach and brand awareness
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="scroll-mt-24 py-16">
+    <div class="rounded-3xl bg-primary p-10 text-primary-foreground shadow-soft md:p-14">
+      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl font-display">
+        Contact <span class="italic"></span>
+      </h2>
+      <p class="mt-3 max-w-lg" style="color: rgba(255,247,241,0.85);">
+
+      </p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <a href="mailto:melanidodevska2@gmail.com" class="flex items-center gap-3 rounded-2xl bg-primary-foreground/10 p-4 transition-colors hover:bg-primary-foreground/20">
+          <i data-lucide="mail" class="h-5 w-5 shrink-0"></i>
+          <span class="min-w-0 truncate text-sm">melanidodevska2@gmail.com</span>
+        </a>
+        <a href="tel:+38977935065" class="flex items-center gap-3 rounded-2xl bg-primary-foreground/10 p-4 transition-colors hover:bg-primary-foreground/20">
+          <i data-lucide="phone" class="h-5 w-5 shrink-0"></i>
+          <span class="text-sm">+389 77 935 065</span>
+        </a>
+        <a href="https://linkedin.com/in/melani-dodevska-09594a25a" target="_blank" rel="noreferrer" class="flex items-center gap-3 rounded-2xl bg-primary-foreground/10 p-4 transition-colors hover:bg-primary-foreground/20">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <span class="text-sm">melani-dodevska</span>
+        </a>
+        <div class="flex items-center gap-3 rounded-2xl bg-primary-foreground/10 p-4">
+          <i data-lucide="map-pin" class="h-5 w-5 shrink-0"></i>
+          <span class="text-sm">Strumica, North Macedonia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-border/60 py-8">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 text-sm text-muted-foreground">
+    <p>© 2026 Melani Dodevska. All rights reserved.</p>
+    <p> <span class="text-primary"></span> </p>
+  </div>
+</footer>
+
+<script>
+  // Ако сакаш профилната слика да биде фиксно вградена во кодот (наместо да се качува преку страницата),
+  // стави ја патеката до сликата тука, пр: "images/profile.jpg" или "https://..."
+  const PROFILE_IMAGE = "img/images/img.png";
+
+  const skills = [
+    { label: "Languages", items: ["Python", "Java", "JavaScript", "Dart", "C#"] },
+    { label: "Web & Mobile", items: ["HTML5", "CSS3", "jQuery", "ReactJS", "Flutter"] },
+    { label: "Backend", items: ["Spring Boot", "Django", "REST APIs"] },
+    { label: "ML & AI", items: ["Deep Learning (CNNs, RNNs, Transformers)", "LLMs & Prompt Engineering", "Model Training & Optimization"] },
+    { label: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB"] },
+    { label: "DevOps & Tools", items: ["Docker", "Docker Compose", "GitHub", "Figma"] },
+  ];
+
+  const projects = [
+    {
+      title: "BuzzMobile",
+      period: "2025 – 2026",
+      tag: "Live Web Project",
+      description: "A fully functional e-commerce website for sales and servicing of mobile phones and accessories — designed, built, hosted, and actively in use. End-to-end delivery from UI/UX design to deployment.",
+      tech: ["HTML", "CSS", "ReactJS", "MongoDB"],
+      link: "https://buzzmobile.mk",
+      linkLabel: "buzzmobile.mk",
+    },
+    {
+      title: "AgriPulse",
+      period: "2025 – 2026",
+      tag: "University Team Project",
+      description: "An intelligent agriculture web platform that analyzes soil data (pH, texture, organic carbon) from SoilGrids and weather conditions to generate AI-ranked crop recommendations. Includes an integrated LLM chatbot assistant for natural-language questions about soil and farming practices. Contributed as FE Developer, focused on UI/UX design.",
+      tech: ["ReactJS", "REST API", "AI/ML", "PostgreSQL"],
+      link: "https://agripulse-ai.netlify.app/auth/login",
+      linkLabel: "agripulse-ai.netlify.app",
+    },
+    {
+      title: "AI Nutrition Planner",
+      period: "2025 – 2026",
+      tag: "University Project",
+      description: "A meal plan generation app with integrated ChatGPT API. Users receive personalized daily and weekly nutrition plans based on their dietary preferences and goals.",
+      tech: ["Python", "ChatGPT API"],
+    },
+    {
+      title: "Shopping Anxiety Assistant",
+      period: "2024 – 2025",
+      tag: "University Project",
+      description: "A UI/UX prototype designed for users experiencing anxiety during online shopping. Structured product comparison views reduce cognitive overload and simplify decision-making.",
+      tech: ["Figma", "UI/UX"],
+    },
+  ];
+
+  const skillsGrid = document.getElementById('skills-grid');
+  skills.forEach(group => {
+    const card = document.createElement('div');
+    card.className = 'rounded-3xl bg-card p-6 shadow-card';
+    card.innerHTML = `
+      <h3 class="text-sm font-semibold uppercase tracking-wider text-primary">${group.label}</h3>
+      <div class="mt-4 flex flex-wrap gap-2">
+        ${group.items.map(item => `<span class="rounded-full bg-muted px-3 py-1 text-xs font-medium text-foreground">${item}</span>`).join('')}
+      </div>
+    `;
+    skillsGrid.appendChild(card);
+  });
+
+  const projectsList = document.getElementById('projects-list');
+  projects.forEach(project => {
+    const article = document.createElement('article');
+    article.className = 'group rounded-3xl bg-card p-8 shadow-card transition-shadow hover:shadow-soft';
+    article.innerHTML = `
+      <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-3">
+            <h3 class="text-2xl font-semibold">${project.title}</h3>
+            <span class="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">${project.tag}</span>
+          </div>
+          <p class="mt-1 text-sm font-medium text-primary">${project.period}</p>
+        </div>
+        ${project.link ? `
+        <a href="${project.link}" target="_blank" rel="noreferrer" class="inline-flex shrink-0 items-center gap-1 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-primary hover:text-primary">
+          ${project.linkLabel}
+          <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        </a>` : ''}
+      </div>
+      <p class="mt-4 max-w-3xl leading-relaxed text-muted-foreground">${project.description}</p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        ${project.tech.map(t => `<span class="rounded-full bg-muted px-3 py-1 text-xs font-medium">${t}</span>`).join('')}
+      </div>
+    `;
+    projectsList.appendChild(article);
+  });
+
+  lucide.createIcons();
+
+  // Profile photo (set the PROFILE_IMAGE constant near the top of this script)
+  const avatarImg = document.getElementById('avatar-img');
+  const avatarCircle = document.getElementById('avatar-circle');
+
+  if (PROFILE_IMAGE) {
+    avatarImg.src = PROFILE_IMAGE;
+    avatarCircle.classList.add('has-image');
+  }
+</script>
+</body>
+</html>
